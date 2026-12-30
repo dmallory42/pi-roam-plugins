@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "mal.usage",
+	"version": "0.1.0",
+	"title": "Usage",
+	"description": "Shows how much you have left of your Claude, Codex and Google Antigravity limits.",
+	"requires": ["pi.chrome"]
+}

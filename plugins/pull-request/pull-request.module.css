@@ -1,0 +1,141 @@
+/* Uses Pi's own colours and fonts so the plugin follows the current theme. */
+
+.chip,
+.state,
+.rail {
+	--status: var(--semantic-color-text-secondary);
+}
+
+:is(.chip, .state, .rail):is([data-status="failing"], [data-status="conflicts"], [data-status="closed"]) {
+	--status: var(--semantic-color-text-negative);
+}
+
+:is(.chip, .state, .rail):is([data-status="running"], [data-status="changes"], [data-status="review"]) {
+	--status: var(--semantic-color-text-warning);
+}
+
+:is(.chip, .state, .rail):is([data-status="approved"], [data-status="open"]) {
+	--status: var(--semantic-color-text-positive);
+}
+
+:is(.chip, .state, .rail) > svg {
+	flex: none;
+	inline-size: 1.25em;
+	block-size: 1.25em;
+	color: var(--status);
+}
+
+.chip {
+	display: inline-flex;
+	flex: none;
+	align-items: baseline;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	padding: var(--semantic-dimension-space-control-padding-block-small)
+		var(--semantic-dimension-space-control-padding-inline-small);
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	letter-spacing: var(--semantic-typography-ui-tertiary-letter-spacing);
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+/* Align the text with the rest of the footer. */
+.chip > svg {
+	align-self: center;
+}
+
+.chip:hover,
+.chip[data-popup-open] {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+.chip:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-ring);
+}
+
+.number {
+	font-variant-numeric: tabular-nums;
+}
+
+.chip > .status {
+	color: var(--status);
+}
+
+/* Hide the label when the message box is narrow. */
+@container (inline-size <= 40rem) {
+	.chip > .status {
+		display: none;
+	}
+}
+
+.popup {
+	outline: none;
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	inline-size: min(24rem, calc(100vw - 2rem));
+	padding: var(--semantic-dimension-space-gap-medium);
+}
+
+.title {
+	margin: 0;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	overflow-wrap: anywhere;
+}
+
+.where,
+.state,
+.failing {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.state {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	color: var(--status);
+}
+
+.failing {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	padding: 0;
+	list-style: none;
+	overflow-wrap: anywhere;
+}
+
+.failing a {
+	color: var(--semantic-color-text-negative);
+	text-decoration: none;
+}
+
+.failing a:hover {
+	text-decoration: underline;
+}
+
+.open {
+	align-self: flex-start;
+	color: var(--semantic-color-text-link);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+/* The icon on a chat in the sidebar. */
+.rail {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	margin-inline-end: var(--semantic-dimension-space-gap-small);
+	font-size: 0.8125rem;
+}
+
+/* Hide the empty section that RailIcons adds to the sidebar. */
+section:has(> .watcher) {
+	display: none;
+}

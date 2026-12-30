@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "mal.pull-request",
+	"version": "0.1.0",
+	"title": "Pull request",
+	"description": "Shows the status of each chat's GitHub pull request.",
+	"requires": ["pi.sessions", "pi.coding", "pi.transcript"]
+}
