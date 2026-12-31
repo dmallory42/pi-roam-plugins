@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "mal.pulse",
+	"version": "0.5.0",
+	"title": "Pulse",
+	"description": "Live system monitor for this Mac."
+}

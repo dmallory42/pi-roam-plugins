@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "mal.nudge",
+	"version": "0.1.0",
+	"title": "Nudge",
+	"description": "Mac notifications when an agent needs you: a request to answer, a question, or a chat that stopped with an error.",
+	"requires": ["pi.sessions", "pi.coding"]
+}

@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "mal.panel",
+	"version": "0.1.0",
+	"title": "Panel",
+	"description": "Makes Pi Roam look like studio hardware: a warm casing, inset sheets and one orange control colour, in light and dark.",
+	"default": "off"
+}

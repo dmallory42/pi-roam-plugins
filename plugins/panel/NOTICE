@@ -1,0 +1,15 @@
+Panel for Pi Roam
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The palette, the mapping onto Pi Roam's design tokens and several selectors in panel.css are derived from the
+Instrument theme for Pi Roam, Copyright 2026 Slava Seviaryn (sviataslau), Apache License 2.0:
+https://github.com/sviataslau/pi-roam-instrument-theme
+which is itself derived from Instrument, a layout for Herdr, Copyright 2026 jordan-sussman, Apache License 2.0:
+https://github.com/jordan-sussman/herdr-instrument
+
+Changed here: the palette is one set of light and dark pairs, the token mapping is rewritten, and the shapes (inset
+sheets on a casing, borderless pills, sentence-case labels, the message box) differ. The original's sounds, avatar and
+indicator are not included.
+
+IBM Plex Sans and IBM Plex Mono are under the SIL Open Font License 1.1 (fonts/LICENSE-IBMPlex.txt).

@@ -1,0 +1,720 @@
+/* Panel: Pi Roam as milled studio hardware. Unlayered, so it wins over the built-in tokens and styles. */
+
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-weight: 400;
+	font-display: swap;
+	src: url("./fonts/IBMPlexSans-Regular.ttf") format("truetype");
+}
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url("./fonts/IBMPlexSans-Italic.ttf") format("truetype");
+}
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-weight: 500;
+	font-display: swap;
+	src: url("./fonts/IBMPlexSans-Medium.ttf") format("truetype");
+}
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-weight: 600 700;
+	font-display: swap;
+	src: url("./fonts/IBMPlexSans-SemiBold.ttf") format("truetype");
+}
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-weight: 400;
+	font-display: swap;
+	src: url("./fonts/IBMPlexMono-Regular.ttf") format("truetype");
+}
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-weight: 500 700;
+	font-display: swap;
+	src: url("./fonts/IBMPlexMono-Medium.ttf") format("truetype");
+}
+
+/* ---------- The palette: light-dark(light, dark) ---------- */
+
+:root {
+	--panel-casing: light-dark(#dbd8d1, #0e0e0d);
+	--panel-sheet: light-dark(#f0eee9, #191816);
+	--panel-raised: light-dark(#fbfaf7, #24221f);
+	--panel-well: light-dark(#e6e3dc, #131210);
+	--panel-bubble: light-dark(#f8f7f3, #22201d);
+	--panel-fill: light-dark(#e3e0d8, #23211e);
+	--panel-fill-hover: light-dark(#d8d4cb, #2d2a26);
+	--panel-fill-press: light-dark(#cbc7bd, #37342f);
+	--panel-line: light-dark(rgba(20, 19, 17, 0.1), rgba(255, 252, 245, 0.085));
+	--panel-line-strong: light-dark(#827c6d, #716c61);
+	--panel-rim: light-dark(rgba(20, 19, 17, 0.095), rgba(255, 252, 245, 0.08));
+	--panel-rim-strong: light-dark(rgba(20, 19, 17, 0.15), rgba(255, 252, 245, 0.13));
+	--panel-rim-top: light-dark(rgba(255, 255, 255, 0.78), rgba(255, 252, 245, 0.06));
+	--panel-focused-rim: light-dark(rgba(224, 78, 12, 0.42), rgba(255, 118, 56, 0.36));
+	--panel-shadow-sheet: light-dark(rgba(20, 18, 14, 0.06), rgba(0, 0, 0, 0.28));
+	--panel-shadow-composer: light-dark(rgba(20, 18, 14, 0.08), rgba(0, 0, 0, 0.36));
+	--panel-shadow-float: light-dark(rgba(20, 18, 14, 0.16), rgba(0, 0, 0, 0.58));
+	--panel-bevel: light-dark(rgba(20, 19, 17, 0.16), rgba(0, 0, 0, 0.55));
+	--panel-step-bg: light-dark(rgba(20, 19, 17, 0.03), rgba(255, 252, 245, 0.025));
+	--panel-ink: light-dark(#171614, #f1efe9);
+	--panel-muted: light-dark(#615e56, #9e9a90);
+
+	/* The one control colour, and the shade of it that reads as text on a sheet. */
+	--panel-orange: light-dark(#f0510e, #ff5a14);
+	--panel-orange-hover: light-dark(#df4809, #ff6f31);
+	--panel-orange-press: light-dark(#cf4107, #ff854f);
+	--panel-orange-ink: light-dark(#ffffff, #141414);
+	--panel-orange-text: light-dark(#b33b04, #ff864c);
+
+	--panel-solid: light-dark(#171614, #f1efe9);
+	--panel-solid-hover: light-dark(#2e2c28, #dad7cf);
+	--panel-solid-press: light-dark(#403d37, #c6c2b8);
+	--panel-solid-ink: light-dark(#f7f6f2, #141414);
+
+	--panel-red: light-dark(#be2b44, #ec7883);
+	--panel-green: light-dark(#147a42, #52c987);
+	--panel-yellow: light-dark(#8a5e00, #e5b23e);
+	--panel-blue: light-dark(#2652cf, #89a6f5);
+	--panel-violet: light-dark(#7339bd, #c79cf2);
+	--panel-teal: light-dark(#0e6f66, #57c7bc);
+	--panel-red-fill: #ff6b78;
+	--panel-green-fill: #3fbf75;
+	--panel-yellow-fill: #f2b300;
+
+	--panel-radius: 12px;
+	--panel-gap: 8px;
+	--panel-label: "IBM Plex Mono", ui-monospace, "Menlo", monospace;
+	--panel-keycap-font: -apple-system, BlinkMacSystemFont, "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* ---------- The palette on Pi Roam's tokens ---------- */
+
+/* The brand sets its tokens under these three selectors; matching all of them wins in every scheme. */
+:root,
+:root[data-color-scheme],
+:root:not([data-color-scheme]) {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+
+	--primitive-font-family-sans-serif: "IBM Plex Sans", "Helvetica Neue", "Arial", sans-serif;
+	--primitive-font-family-mono: "IBM Plex Mono", "SFMono-Regular", ui-monospace, "Menlo", monospace;
+	--semantic-font-family-ui: var(--primitive-font-family-sans-serif);
+	--semantic-font-family-prose: var(--primitive-font-family-sans-serif);
+
+	--primitive-dimension-radius-100: 5px;
+	--primitive-dimension-radius-200: 7px;
+	--primitive-dimension-radius-300: 10px;
+
+	--semantic-color-background-canvas: var(--panel-sheet);
+	--semantic-color-background-surface: var(--panel-casing);
+	--semantic-color-background-skeleton: var(--panel-fill-hover);
+	--semantic-color-background-activity: color-mix(in oklab, var(--panel-ink) 5%, transparent);
+
+	--semantic-color-background-fill-ghost-hover: color-mix(in oklab, var(--panel-ink) 6%, transparent);
+	--semantic-color-background-fill-ghost-active: color-mix(in oklab, var(--panel-ink) 11%, transparent);
+	--semantic-color-background-fill-ghost-neutral-hover: color-mix(in oklab, var(--panel-ink) 6%, transparent);
+	--semantic-color-background-fill-ghost-neutral-active: color-mix(in oklab, var(--panel-ink) 11%, transparent);
+	--semantic-color-background-fill-ghost-information-hover: color-mix(in oklab, var(--panel-orange) 10%, transparent);
+	--semantic-color-background-fill-ghost-information-active: color-mix(in oklab, var(--panel-orange) 18%, transparent);
+	--semantic-color-background-fill-ghost-negative-hover: color-mix(in oklab, var(--panel-red) 9%, transparent);
+	--semantic-color-background-fill-ghost-negative-active: color-mix(in oklab, var(--panel-red) 16%, transparent);
+	--semantic-color-background-fill-ghost-positive-hover: color-mix(in oklab, var(--panel-green) 9%, transparent);
+	--semantic-color-background-fill-ghost-positive-active: color-mix(in oklab, var(--panel-green) 16%, transparent);
+	--semantic-color-background-fill-ghost-warning-hover: color-mix(in oklab, var(--panel-yellow) 9%, transparent);
+	--semantic-color-background-fill-ghost-warning-active: color-mix(in oklab, var(--panel-yellow) 16%, transparent);
+
+	--semantic-color-background-fill-primary: var(--panel-orange);
+	--semantic-color-background-fill-primary-hover: var(--panel-orange-hover);
+	--semantic-color-background-fill-primary-active: var(--panel-orange-press);
+	--semantic-color-background-fill-primary-information: var(--panel-orange);
+	--semantic-color-background-fill-primary-information-hover: var(--panel-orange-hover);
+	--semantic-color-background-fill-primary-information-active: var(--panel-orange-press);
+	--semantic-color-background-fill-selected: var(--panel-orange);
+	--semantic-color-background-fill-selected-hover: var(--panel-orange-hover);
+	--semantic-color-background-fill-selected-active: var(--panel-orange-press);
+	--semantic-color-text-on-primary-fill: var(--panel-orange-ink);
+	--semantic-color-icon-on-primary-fill: var(--panel-orange-ink);
+	--semantic-color-icon-on-selected-fill: var(--panel-orange-ink);
+
+	--semantic-color-background-fill-primary-neutral: var(--panel-solid);
+	--semantic-color-background-fill-primary-neutral-hover: var(--panel-solid-hover);
+	--semantic-color-background-fill-primary-neutral-active: var(--panel-solid-press);
+	--semantic-color-background-fill-inverse: var(--panel-solid);
+	--semantic-color-background-fill-inverse-hover: var(--panel-solid-hover);
+	--semantic-color-background-fill-inverse-active: var(--panel-solid-press);
+	--semantic-color-text-on-inverse-fill: var(--panel-solid-ink);
+	--semantic-color-icon-on-inverse-fill: var(--panel-solid-ink);
+
+	/* Bright in both schemes, so the dark ink of a primary fill reads on them. */
+	--semantic-color-background-fill-primary-negative: var(--panel-red-fill);
+	--semantic-color-background-fill-primary-negative-hover: color-mix(in oklab, var(--panel-red-fill) 88%, white);
+	--semantic-color-background-fill-primary-negative-active: color-mix(in oklab, var(--panel-red-fill) 76%, white);
+	--semantic-color-background-fill-primary-positive: var(--panel-green-fill);
+	--semantic-color-background-fill-primary-positive-hover: color-mix(in oklab, var(--panel-green-fill) 88%, white);
+	--semantic-color-background-fill-primary-positive-active: color-mix(in oklab, var(--panel-green-fill) 76%, white);
+	--semantic-color-background-fill-primary-warning: var(--panel-yellow-fill);
+	--semantic-color-background-fill-primary-warning-hover: color-mix(in oklab, var(--panel-yellow-fill) 88%, white);
+	--semantic-color-background-fill-primary-warning-active: color-mix(in oklab, var(--panel-yellow-fill) 76%, white);
+
+	--semantic-color-background-fill-secondary: var(--panel-fill);
+	--semantic-color-background-fill-secondary-hover: var(--panel-fill-hover);
+	--semantic-color-background-fill-secondary-active: var(--panel-fill-press);
+	--semantic-color-background-fill-secondary-information: color-mix(
+		in oklab,
+		var(--panel-orange) 10%,
+		var(--panel-sheet)
+	);
+	--semantic-color-background-fill-secondary-information-hover: color-mix(
+		in oklab,
+		var(--panel-orange) 16%,
+		var(--panel-sheet)
+	);
+	--semantic-color-background-fill-secondary-information-active: color-mix(
+		in oklab,
+		var(--panel-orange) 22%,
+		var(--panel-sheet)
+	);
+	--semantic-color-background-fill-secondary-negative: color-mix(in oklab, var(--panel-red) 9%, var(--panel-well));
+	--semantic-color-background-fill-secondary-negative-hover: color-mix(
+		in oklab,
+		var(--panel-red) 15%,
+		var(--panel-well)
+	);
+	--semantic-color-background-fill-secondary-negative-active: color-mix(
+		in oklab,
+		var(--panel-red) 21%,
+		var(--panel-well)
+	);
+	--semantic-color-background-fill-secondary-positive: color-mix(in oklab, var(--panel-green) 9%, var(--panel-well));
+	--semantic-color-background-fill-secondary-positive-hover: color-mix(
+		in oklab,
+		var(--panel-green) 15%,
+		var(--panel-well)
+	);
+	--semantic-color-background-fill-secondary-positive-active: color-mix(
+		in oklab,
+		var(--panel-green) 21%,
+		var(--panel-well)
+	);
+	--semantic-color-background-fill-secondary-warning: color-mix(in oklab, var(--panel-yellow) 12%, var(--panel-sheet));
+	--semantic-color-background-fill-secondary-warning-hover: color-mix(
+		in oklab,
+		var(--panel-yellow) 18%,
+		var(--panel-sheet)
+	);
+	--semantic-color-background-fill-secondary-warning-active: color-mix(
+		in oklab,
+		var(--panel-yellow) 24%,
+		var(--panel-sheet)
+	);
+
+	--semantic-color-background-switch: var(--panel-line-strong);
+	--semantic-color-background-switch-knob: light-dark(#ffffff, #f1efe9);
+
+	--semantic-color-border-primary: var(--panel-line-strong);
+	--semantic-color-border-secondary: var(--panel-line);
+	--semantic-color-border-edge: var(--panel-rim);
+	--semantic-color-border-information: var(--panel-orange-text);
+	--semantic-color-border-negative: var(--panel-red);
+	--semantic-color-border-positive: var(--panel-green);
+	--semantic-color-border-warning: var(--panel-yellow);
+	--semantic-color-focus-ring: var(--panel-orange-text);
+	--semantic-color-focus-halo: color-mix(in oklab, var(--panel-orange-text) 55%, transparent);
+	--semantic-color-focus-ring-negative: var(--panel-red);
+	--semantic-color-focus-ring-positive: var(--panel-green);
+	--semantic-color-focus-ring-warning: var(--panel-yellow);
+
+	--semantic-color-text-primary: var(--panel-ink);
+	--semantic-color-text-secondary: var(--panel-muted);
+	--semantic-color-text-link: var(--panel-orange-text);
+	--semantic-color-text-information: var(--panel-orange-text);
+	--semantic-color-text-negative: var(--panel-red);
+	--semantic-color-text-positive: var(--panel-green);
+	--semantic-color-text-warning: var(--panel-yellow);
+	--semantic-color-text-on-secondary-fill: var(--panel-ink);
+	--semantic-color-text-on-secondary-fill-information: var(--panel-orange-text);
+	--semantic-color-text-on-secondary-fill-negative: var(--panel-red);
+	--semantic-color-text-on-secondary-fill-positive: var(--panel-green);
+	--semantic-color-text-on-secondary-fill-warning: var(--panel-yellow);
+
+	--semantic-color-text-code: var(--panel-ink);
+	--semantic-color-text-code-comment: var(--panel-muted);
+	--semantic-color-text-code-punctuation: var(--panel-muted);
+	--semantic-color-text-code-keyword: var(--panel-violet);
+	--semantic-color-text-code-function: var(--panel-blue);
+	--semantic-color-text-code-string: var(--panel-green);
+	--semantic-color-text-code-number: var(--panel-orange-text);
+	--semantic-color-text-code-type: var(--panel-teal);
+	--semantic-color-text-code-variable: var(--panel-yellow);
+
+	--semantic-color-text-message-sender-1: var(--panel-blue);
+	--semantic-color-text-message-sender-2: var(--panel-red);
+	--semantic-color-text-message-sender-3: var(--panel-green);
+	--semantic-color-text-message-sender-4: var(--panel-violet);
+	--semantic-color-text-message-sender-5: var(--panel-teal);
+	--semantic-color-text-message-sender-6: var(--panel-yellow);
+}
+
+::selection {
+	background: light-dark(#ffd0b8, #6b2f12);
+	color: var(--panel-ink);
+}
+
+/* ---------- Tabs: milled pills on the casing, orange LED dot on the focused active tab ---------- */
+
+:root [class*="_tab_bar_band"] {
+	background: var(--panel-casing);
+}
+:root [class*="_tab_bar_band"]::after {
+	border-block-end-color: transparent;
+}
+:root [class*="_tab_bar_tab "],
+:root [class$="_tab_bar_tab"],
+:root [class*="_tab_bar_tab "][data-active],
+:root [class$="_tab_bar_tab"][data-active] {
+	background: transparent;
+}
+:root [class*="_tab_bar_tab "]::before,
+:root [class$="_tab_bar_tab"]::before {
+	border: 0;
+	border-radius: 999px;
+	inset: 4px 2px;
+	z-index: -1;
+}
+@media (hover: hover) {
+	:root [class*="_tab_bar_tab "]:hover:not([data-active])::before,
+	:root [class$="_tab_bar_tab"]:hover:not([data-active])::before {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+}
+/* Unfocused active tab stays quiet so the focused pane leads visually. */
+:root [class*="_tab_bar_tab "][data-active]::before,
+:root [class$="_tab_bar_tab"][data-active]::before {
+	background: var(--panel-fill);
+	box-shadow: 0 0 0 1px var(--panel-rim);
+}
+:root [class*="_tab_bar_band"]:not([data-focused]) [class*="_tab_bar_tab"][data-active] {
+	color: var(--panel-muted);
+}
+:root [class*="_tab_bar_band"]:not([data-focused]) :is([class*="_tab_bar_menu"], [class*="_tab_bar_end"]) {
+	color: var(--panel-muted);
+	opacity: 0.72;
+}
+:root [class*="_tab_bar_band"]:not([data-focused]) :is([class*="_tab_bar_menu"], [class*="_tab_bar_end"]):hover {
+	color: var(--panel-ink);
+	opacity: 1;
+}
+:root [class*="_tab_bar_menu"] {
+	margin-inline-end: 10px;
+}
+/* Focused active tab: raised milled key with a glowing orange LED pip. */
+:root [class*="_tab_bar_band"][data-focused] [class*="_tab_bar_tab"][data-active] {
+	color: var(--panel-ink);
+	font-weight: 500;
+}
+:root [class*="_tab_bar_band"][data-focused] [class*="_tab_bar_tab "][data-active]::before,
+:root [class*="_tab_bar_band"][data-focused] [class$="_tab_bar_tab"][data-active]::before {
+	background: var(--panel-raised);
+	box-shadow:
+		0 0 0 1px var(--panel-rim),
+		0 1px 0 var(--panel-rim-top) inset;
+}
+:root
+	[class*="_tab_bar_band"][data-focused]
+	[class*="_tab_bar_tab"][data-active]
+	[class*="_tab_bar_tabButton"]::before {
+	content: "";
+	flex: none;
+	inline-size: 6px;
+	block-size: 6px;
+	border-radius: 50%;
+	background: var(--panel-orange);
+	box-shadow: 0 0 6px color-mix(in oklab, var(--panel-orange) 65%, transparent);
+}
+
+/* ---------- Sidebar rail: tighter desktop rhythm, uppercase mono headers, active pip ---------- */
+
+:root [data-coding-app="desktop"],
+:root [data-coding-app="desktop"] [data-coding-sidebar] {
+	background: var(--panel-casing);
+}
+:root [data-coding-app="desktop"] [data-coding-sidebar] {
+	border-inline-end-color: transparent;
+}
+:root [data-coding-splitter]:not(:hover, :focus-visible) {
+	background: transparent;
+}
+:root [class*="_rail_line"] {
+	border-radius: 7px;
+}
+@media (width >= 48rem) {
+	:root [class*="_rail_line"],
+	:root [class*="_rail_quiet"] {
+		min-block-size: 27px;
+	}
+	:root [class*="_rail_groupLabel"] {
+		min-block-size: 24px;
+	}
+}
+:root [class*="_rail_line"]:has([data-active]),
+:root [class*="_rail_inboxRow"][aria-current="page"] {
+	background: var(--panel-raised);
+	box-shadow:
+		0 0 0 1px var(--panel-rim),
+		0 1px 0 var(--panel-rim-top) inset;
+}
+:root [class*="_rail_line"]:has([data-active])::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: 3px;
+	inset-block: 5px;
+	inline-size: 2.5px;
+	border-radius: 2px;
+	background: var(--panel-orange);
+	pointer-events: none;
+}
+:root [class*="_rail_sectionTitle"],
+:root [class*="_rail_groupLabel"] {
+	font-family: var(--panel-label);
+	font-size: 0.65625rem;
+	font-weight: 500;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+}
+:root [data-coding-session-time] {
+	font-family: var(--panel-label);
+	font-size: 0.6875rem;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Inset milled sheets & focused pane rim ---------- */
+
+@media (width >= 48rem) {
+	:root [class*="_pane_splits_group"] {
+		background: var(--panel-casing);
+	}
+	:root [class*="_pane_splits_body"] {
+		background: var(--panel-sheet);
+		border-radius: var(--panel-radius);
+		margin: 0 var(--panel-gap) var(--panel-gap) 0;
+		box-shadow:
+			0 0 0 1px var(--panel-rim),
+			0 1px 0 var(--panel-rim-top) inset,
+			0 4px 14px var(--panel-shadow-sheet);
+		transition: box-shadow 140ms ease;
+	}
+	:root [class*="_pane_splits_group"][data-focused] > [class*="_pane_splits_body"] {
+		box-shadow:
+			0 0 0 1px var(--panel-focused-rim),
+			0 1px 0 var(--panel-rim-top) inset,
+			0 6px 18px var(--panel-shadow-sheet);
+	}
+	:root [data-coding-sidebar][data-collapsed] ~ * [class*="_pane_splits_root"] {
+		padding-inline-start: var(--panel-gap);
+	}
+	:root [class*="_pane_splits_divider"]:not(:hover, :focus-visible) {
+		background: transparent;
+	}
+}
+
+/* A screen without panes (the start) is one milled sheet. */
+:root [data-coding-app="desktop"] > main:not(:has([class*="_pane_splits_root"])) {
+	background: var(--panel-sheet);
+	border-radius: var(--panel-radius);
+	margin: var(--panel-gap) var(--panel-gap) var(--panel-gap) 0;
+	box-shadow:
+		0 0 0 1px var(--panel-rim),
+		0 1px 0 var(--panel-rim-top) inset,
+		0 4px 14px var(--panel-shadow-sheet);
+}
+:root
+	[data-coding-app="desktop"]
+	> [data-coding-sidebar][data-collapsed]
+	~ main:not(:has([class*="_pane_splits_root"])) {
+	margin-inline-start: var(--panel-gap);
+}
+
+/* The window's own bar, where there is one, is part of the casing. */
+:root [class*="_frame_frame"] > header:not([data-top-bar="row"]) {
+	background: var(--panel-casing);
+	border-block-end-color: transparent;
+}
+
+/* ---------- Transcript: calmer bubble, mono tool steps, recessed code & scroll fade ---------- */
+
+:root [class*="_answer_markdown_markdown"] :is(h1, h2, h3, h4) {
+	letter-spacing: -0.015em;
+}
+:root [data-transcript-user] > [class*="_bubble"] {
+	background: var(--panel-bubble);
+	border: 1px solid var(--panel-rim);
+	border-radius: 10px;
+	box-shadow: 0 1px 0 var(--panel-rim-top) inset;
+}
+:root [class*="_rows_line"] {
+	font-family: var(--panel-label);
+	font-size: 0.78125rem;
+	font-variant-numeric: tabular-nums;
+}
+:root [class*="_rows_line"]::before {
+	background: var(--panel-step-bg);
+	border: 1px solid var(--panel-rim);
+	border-radius: 7px;
+}
+:root [class*="_rows_saidTime"],
+:root [class*="_rows_answerTime"],
+:root [class*="_vcs_counts"] {
+	font-family: var(--panel-label);
+	font-variant-numeric: tabular-nums;
+}
+
+/* Code snippets and Changes diffs sit in recessed wells. */
+:root [class*="code-snippet-module_root"] {
+	background: var(--panel-well);
+	border: 1px solid var(--panel-rim);
+	border-radius: 8px;
+	overflow: hidden;
+}
+:root [class*="code-snippet-module_header"] {
+	border-block-end: 1px solid var(--panel-rim);
+	font-family: var(--panel-label);
+}
+:root [class*="code-snippet-module_scroller"] {
+	background: var(--panel-well);
+	border-radius: 0 0 8px 8px;
+}
+/* Match exact `_vcs_file` class name so `_vcs_fileLabel` and `_vcs_fileTools` inside the header stay unframed. */
+:root [class*="_vcs_file "],
+:root [class$="_vcs_file"] {
+	border-color: var(--panel-rim);
+	border-radius: 8px;
+	overflow: hidden;
+	background: var(--panel-well);
+}
+:root [class*="_vcs_fileHead"] {
+	background: var(--panel-raised);
+	border-block-end-color: var(--panel-rim);
+}
+:root [class*="_vcs_diff"] {
+	background: var(--panel-well);
+}
+
+/* Soft scroll fade where the transcript meets the bottom composer. */
+:root [class*="_dock_dock"]::before {
+	content: "";
+	position: absolute;
+	inset-inline: calc(-1 * var(--transcript-column-padding, 12px));
+	inset-block-end: 100%;
+	block-size: 28px;
+	background: linear-gradient(to bottom, transparent, var(--panel-sheet));
+	pointer-events: none;
+}
+
+/* ---------- Composer: raised milled key plate with warm focus rim ---------- */
+
+:root [data-composer-field],
+:root [data-composer-field]:hover:not([data-disabled]),
+:root [data-composer-field][data-pressed]:not([data-disabled]) {
+	background: var(--panel-raised);
+	border-color: var(--panel-rim-strong);
+	border-radius: 10px;
+	box-shadow:
+		0 1px 0 var(--panel-rim-top) inset,
+		0 6px 20px var(--panel-shadow-composer);
+	transition:
+		border-color 140ms ease,
+		box-shadow 140ms ease;
+}
+:root [data-composer-field]:focus-within:not([data-disabled]) {
+	border-color: var(--panel-focused-rim);
+}
+:root [data-composer-send] {
+	border-radius: 8px;
+}
+:root [data-composer-send]:not(:disabled, [aria-disabled="true"], [data-disabled]) {
+	background: var(--panel-solid);
+	color: var(--panel-solid-ink);
+}
+:root [data-composer-send]:not(:disabled, [aria-disabled="true"], [data-disabled]) svg {
+	color: inherit;
+}
+:root [data-composer-footer],
+:root [data-composer-footer] :is(button, a, span) {
+	font-family: var(--panel-label);
+	font-variant-numeric: tabular-nums;
+}
+:root [class*="_figures_track"] {
+	background: var(--panel-fill-hover);
+	box-shadow: 0 0 0 1px var(--panel-rim) inset;
+	border-radius: 999px;
+}
+
+/* ---------- Tactile keycaps & elevated Cmd+K command palette ---------- */
+
+:root [class*="keyboard-shortcut-module_key"] {
+	font-family: var(--panel-keycap-font);
+	font-size: 0.6875rem;
+	line-height: 1.1;
+	min-inline-size: 1.35rem;
+	padding: 2px 5px;
+	border-radius: 5px;
+	background: var(--panel-raised);
+	color: var(--panel-ink);
+	border: 1px solid var(--panel-rim-strong);
+	box-shadow:
+		0 1.5px 0 var(--panel-bevel),
+		0 1px 0 var(--panel-rim-top) inset;
+}
+:root [class*="search-dialog-module_backdrop"] {
+	backdrop-filter: blur(3px);
+}
+:root [class*="search-dialog-module_popup"] {
+	background: var(--panel-sheet);
+	border: 1px solid var(--panel-rim-strong);
+	border-radius: 12px;
+	box-shadow:
+		0 1px 0 var(--panel-rim-top) inset,
+		0 18px 44px var(--panel-shadow-float);
+}
+:root [class*="search-dialog-module_result"][data-highlighted] {
+	background: var(--panel-raised);
+	box-shadow:
+		0 0 0 1px var(--panel-rim) inset,
+		0 1px 0 var(--panel-rim-top) inset;
+}
+
+/* ---------- Text size ---------- */
+
+/* A step smaller than built in, on a desktop: 15 px chat text for 16, 13 px code and terminals for 14. A phone keeps
+ * its sizes (iOS zooms the page into a field under 16 px). */
+@media (width >= 48rem) {
+	:root [class*="_answer_markdown_markdown"],
+	:root [data-transcript-user] > [class*="_bubble"] {
+		--semantic-typography-prose-primary-font-size: 0.9375rem;
+		--semantic-typography-prose-secondary-font-size: 0.8125rem;
+		--semantic-typography-code-primary-font-size: 0.8125rem;
+		--semantic-typography-code-secondary-font-size: 0.8125rem;
+	}
+	:root [data-transcript-user] > [class*="_bubble"],
+	:root [data-composer-field] [data-message] {
+		font-size: 0.9375rem;
+	}
+	:root [class*="_answer_markdown_markdown"] [class*="code-snippet-module"],
+	:root [data-terminals-pane] [class*="_terminal_content"] {
+		font-size: 0.8125rem;
+	}
+}
+
+/* ---------- The Terminals pane ---------- */
+
+/* Seamless recessed warm well; terminal-theme.ts reads --semantic-color-background-canvas from this element. */
+:root [data-terminals-pane] [class*="_terminal_screen"] {
+	--semantic-color-background-canvas: var(--panel-well);
+	background: var(--panel-well);
+	border: 1px solid var(--panel-rim);
+	border-radius: 8px;
+	padding: 8px 10px;
+}
+
+/* Rows a touch shorter than the font's line-drawing characters, so borders and bars join up. The terminal measures its
+ * cell from this. */
+:root [data-terminals-pane] [class*="_terminal_content"] {
+	line-height: round(down, 1.25em, 1px);
+}
+
+/* On a desktop one slim row over the terminal holds its tabs, New and the status, in place of the list down the side
+ * and the line along the foot. `.work` steps aside so its parts and the footer share the pane's grid. */
+:root [data-terminals-pane]:not([data-narrow]) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) fit-content(45%);
+	grid-template-rows: auto minmax(0, 1fr);
+	gap: var(--panel-gap) 12px;
+}
+:root [data-terminals-pane]:not([data-narrow]) > [class*="_pane_work"] {
+	display: contents;
+}
+:root [data-terminals-pane]:not([data-narrow]) [class*="_pane_main"] {
+	grid-area: 2 / 1 / 3 / -1;
+}
+:root [data-terminals-pane]:not([data-narrow]) [data-terminals-splitter] {
+	display: none;
+}
+:root [data-terminals-pane]:not([data-narrow]) [data-terminals-list] {
+	grid-area: 1 / 1 / 2 / 2;
+	flex-direction: row-reverse;
+	align-items: center;
+	justify-content: flex-end;
+	inline-size: auto;
+	min-inline-size: 0;
+	max-inline-size: none;
+	padding-inline-start: 0;
+}
+:root [data-terminals-pane]:not([data-narrow]) [data-terminals-list] [class*="_pane_rows"] {
+	display: flex;
+	flex-flow: row nowrap;
+	gap: 4px;
+	min-inline-size: 0;
+	padding-inline-end: 0;
+	overflow: auto hidden;
+	scrollbar-width: none;
+}
+:root [data-terminals-pane]:not([data-narrow]) [data-terminals-item] {
+	flex: 0 1 auto;
+	inline-size: auto;
+	min-inline-size: 5rem;
+	max-inline-size: 16rem;
+	border-radius: 7px;
+	font-family: var(--panel-label);
+}
+:root [data-terminals-pane]:not([data-narrow]) [data-terminals-item][data-current] {
+	background: var(--panel-raised);
+	box-shadow: 0 0 0 1px var(--panel-rim);
+}
+:root [data-terminals-pane]:not([data-narrow]) > [class*="_pane_footer"] {
+	grid-area: 1 / 2 / 2 / 3;
+	align-self: center;
+	border-block-start: 0;
+	padding-block-start: 0;
+	font-family: var(--panel-label);
+}
+:root [data-terminals-pane]:not([data-narrow]) > [class*="_pane_footer"] * {
+	font-family: inherit;
+}
+/* A slim pane keeps the state and drops where the terminal runs (its tab's tooltip and the shell say it). */
+@container (max-inline-size: 48rem) {
+	:root [data-terminals-pane]:not([data-narrow]) > [data-terminals-footer] > [data-terminals-where],
+	:root
+		[data-terminals-pane]:not([data-narrow])
+		> [data-terminals-footer]
+		> [data-terminals-where]
+		+ [class*="_pane_separator"] {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root [class*="_pane_splits_body"],
+	:root [data-composer-field] {
+		transition: none;
+	}
+}
+
+@media (forced-colors: active) {
+	:root [class*="_tab_bar_tab"][data-active]::before {
+		border: 1px solid Highlight;
+	}
+	:root
+		[class*="_tab_bar_band"][data-focused]
+		[class*="_tab_bar_tab"][data-active]
+		[class*="_tab_bar_tabButton"]::before {
+		background: Highlight;
+		box-shadow: none;
+	}
+	:root [class*="_rail_line"]:has([data-active])::before {
+		background: Highlight;
+	}
+}

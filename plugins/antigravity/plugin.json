@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "mal.antigravity",
+	"version": "0.1.0",
+	"title": "Antigravity",
+	"description": "A model provider for Google Antigravity that runs Google's own agy CLI.",
+	"icon": "smart_toy",
+	"requires": ["pi.providers", "pi.harness", "pi.environments", "pi.sessions", "pi.transcript"]
+}

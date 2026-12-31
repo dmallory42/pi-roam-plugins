@@ -1,0 +1,48 @@
+.form,
+.settings {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.settings {
+	align-items: stretch;
+}
+
+.settings > button {
+	align-self: flex-start;
+}
+
+.detail {
+	box-sizing: border-box;
+	inline-size: 100%;
+	margin: 0;
+	padding: var(--semantic-dimension-space-padding-small);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-fill-secondary);
+	font: var(--semantic-typography-code-secondary);
+	max-block-size: 20rem;
+	overflow: auto;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+/* As quiet as the model beside it. */
+.asking {
+	min-block-size: 0;
+	padding: 0;
+	color: var(--semantic-color-text-secondary);
+	font-size: var(--semantic-typography-ui-tertiary-font-size);
+}
+
+.asking:hover:not(:disabled) {
+	background: transparent;
+	color: var(--semantic-color-text-primary);
+}
