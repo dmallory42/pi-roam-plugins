@@ -15,5 +15,3 @@ A few things work differently from other models:
 - When a chat goes over 400,000 tokens, Antigravity shortens its own memory before your next message.
 - Pi's tool settings don't apply to Antigravity's own file and command tools.
 - Chats have to run on the Mac that has `agy`.
-
-An update to `agy` could stop the plugin from working. It was last tested with 1.6.7.
