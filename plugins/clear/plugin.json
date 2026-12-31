@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "mal.clear",
+	"version": "0.1.0",
+	"title": "Clear",
+	"description": "Adds a /clear command that empties the current chat.",
+	"requires": ["pi.sessions", "pi.transcript"]
+}

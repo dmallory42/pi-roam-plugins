@@ -1,4 +1,4 @@
-// Runs both plugins in a temporary Pi, checks that a PR shows up and saves screenshots.
+// Runs the plugins in a temporary Pi, checks that a PR shows up, clears a chat and saves screenshots.
 // Usage: `CHROMIUM_BIN=<path to Chrome> npm run shots -- [folder]`
 // Set `BESIDE` to the folder of another plugin, such as a theme, to load it too.
 
@@ -39,7 +39,7 @@ process.env.PATH = `${temporary}:${process.env.PATH}`;
 
 const loaded: string[] = [];
 const beside = process.env.BESIDE === undefined ? [] : [resolve(process.env.BESIDE)];
-for (const from of [join(plugins, "pull-request"), join(plugins, "usage"), ...beside]) {
+for (const from of [...["clear", "pull-request", "usage"].map((name) => join(plugins, name)), ...beside]) {
 	const to = join(temporary, basename(from));
 	await cp(from, to, { recursive: true, filter: (path) => !/\/(node_modules|test|\.git)$/.test(path) });
 	loaded.push(to);
@@ -162,6 +162,24 @@ try {
 	await say(cards, "Merge it");
 	await shows("[data-pull-rail][data-status=merged]");
 	await shot("merged-dark");
+
+	const field = "document.activeElement?.closest('[data-message]')";
+	await browser.type("[data-message]", "/cl");
+	await browser.wait(`document.body.innerText.includes("Empty this chat and start again")`);
+	await shot("clear-list-dark");
+	await browser.type("[data-message]", "ear");
+	await browser.escape();
+	await browser.enter();
+	await browser.wait(`!document.querySelector("[data-transcript]")?.innerText.includes("Merge it")`);
+	await wait(1_000);
+	await shot("cleared-dark");
+	assert.equal(await browser.evaluate(`${field}?.innerText.trim()`), "", "ready to type");
+	await say(cards, "Hello again");
+	await browser.wait(`document.querySelector("[data-transcript]")?.innerText.includes("Hello again")`);
+	await shot("after-clear-dark");
+	await page.open(`/at/w/${cards}?app=pi.coding.app`);
+	await browser.wait(`document.querySelector("[data-transcript]")?.innerText.includes("Hello again")`);
+	assert.ok(!(await browser.evaluate(`document.body.innerText.includes("Merge it")`)), "still clear after a reload");
 	console.log("page:", browser.errors, "server:", server.errors, server.pageErrors);
 } finally {
 	await page.close(context);

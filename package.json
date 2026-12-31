@@ -2,13 +2,14 @@
 	"name": "pi-roam-plugins",
 	"version": "0.1.0",
 	"private": true,
-	"description": "Pi Roam plugins that show GitHub pull requests and AI usage limits",
+	"description": "Pi Roam plugins that show GitHub pull requests and AI usage limits, and add a /clear command",
 	"keywords": [
 		"pi-roam-plugin"
 	],
 	"license": "MIT",
 	"type": "module",
 	"exports": {
+		"./clear/contract": "./plugins/clear/contract.ts",
 		"./pull-request/contract": "./plugins/pull-request/contract.ts",
 		"./usage/contract": "./plugins/usage/contract.ts"
 	},
